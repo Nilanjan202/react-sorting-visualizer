@@ -1,0 +1,65 @@
+@import "tailwindcss";
+@plugin './hero.ts';
+/* Note: You may need to change the path to fit your project structure */
+@source '../../node_modules/@heroui/theme/dist/**/*.{js,ts,jsx,tsx}';
+@custom-variant dark (&:is(.dark *));
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: linear-gradient(
+    90deg,
+    rgba(19, 48, 59, 1) 0%,
+    rgba(39, 15, 66, 1) 50%,
+    rgba(54, 49, 43, 1) 100%
+  );
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-sizing: border-box;
+
+  /* Added padding + allow horizontal scroll */
+  padding: 2rem;
+  overflow-x: auto;
+  overflow-y: auto;
+}
+
+/* Main content wrapper */
+.card {
+  min-width: 320px;
+  max-width: 100%; /* instead of fixed 1100px */
+  width: fit-content; /* allow natural content width */
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 16px;
+  padding: 2rem;
+  box-sizing: border-box;
+  overflow-x: auto; /* ensures internal content scrolls */
+}
+
+/* Tablet */
+/* Tablet */
+@media (max-width: 768px) {
+  body {
+    padding: 2rem;
+    overflow-x: auto; /* enable horizontal scroll if needed */
+  }
+  .card {
+    padding: 2rem;
+    min-width: 340px;   /* prevents card from shrinking too much */
+    overflow-x: auto;   /* ensures inner content can scroll if wide */
+  }
+}
+
+/* Mobile */
+@media (max-width: 380px) {
+  body {
+    padding: 5rem;
+    max-width: full;
+    max-height: fit-content;
+  }
+  .card {
+    padding: 5rem;
+    width:  fit-content;
+  }
+}
